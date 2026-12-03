@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check main.py for secrets and error format",
+      "trigger": "PostFileSave",
+      "description": "On saving main.py, verifies no API key or secret is hardcoded and that all user-facing errors start with \"Error:\". Reports what to fix.",
+      "matcher": "(^|/)main\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "main.py was just saved. Read main.py and check two things:\n1. No API key, token, password, or other secret is hardcoded (string literals that look like credentials, e.g. 'sk-...', 'AKIA...', long random strings assigned to names like api_key, secret, token, password). Reading from environment variables or a secrets store is fine.\n2. Every user-facing error message (printed messages, raised exception messages shown to users, error responses) starts with \"Error:\".\nIf both checks pass, reply with one short line saying so. If anything is wrong, list each problem with its line number and the specific fix. Do not edit the file unless asked. Never repeat a full secret value in your reply; mask it."
+      }
+    }
+  ]
+}

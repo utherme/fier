@@ -56,7 +56,11 @@ Using advanced methods makes things easier to understand.
 
 ## Built with Kiro
 
-This project was built for Kiroween 2026 using Kiro's spec-driven workflow. The full spec (`requirements.md`, `design.md`, `tasks.md`) is in `.kiro/specs/fier-cli-simplifier/`, and `main.py` was implemented by running the spec's tasks in Kiro.
+This project was built for Kiroween 2026 with Kiro. Everything Kiro generated is committed in `.kiro/`:
+
+- **Specs** (`.kiro/specs/fier-cli-simplifier/`): `requirements.md`, `design.md` and `tasks.md`. I described the idea, reviewed each document, then ran the task list in Kiro to implement `main.py`.
+- **Steering** (`.kiro/steering/project-rules.md`): project rules Kiro follows, such as single-file code, standard library only, one-line `Error:` messages, and never hardcoding API keys.
+- **Agent hook** (`.kiro/hooks/check-main-py-on-save.json`): runs when `main.py` is saved and checks that no secret is hardcoded and that every user-facing error starts with `Error:`.
 
 ## License
 
